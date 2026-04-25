@@ -20,7 +20,50 @@ printf "  ╚══════════════════════�
 printf "${NC}\n"
 
 # ─────────────────────────────────────────────────────────────
-# [0] Root check
+# [1] Environment & Architecture check
+# ─────────────────────────────────────────────────────────────
+printf "${BOLD}[1/7] Checking environment and architecture...${NC}\n"
+OS_TYPE=$(uname -s)
+ARCH_TYPE=$(uname -m)
+IS_ANDROID=false
+if [ -f /system/bin/app_process ] || [ -n "${TERMUX_VERSION:-}" ]; then
+    IS_ANDROID=true
+fi
+
+# Detection for unsupported environments
+IS_WSL=false
+if grep -qi "microsoft" /proc/version 2>/dev/null; then
+    IS_WSL=true
+fi
+
+if [[ "$OS_TYPE" == "Darwin" ]]; then
+    printf "${RED}[ERROR] macOS detected. Pascale Linux requires a Linux environment.${NC}\n"
+    exit 1
+elif [[ "$IS_ANDROID" == "true" ]]; then
+    printf "${RED}[ERROR] Android/Termux detected. Pascale Linux requires a standard Linux environment.${NC}\n"
+    exit 1
+elif [[ "$IS_WSL" == "true" ]]; then
+    printf "${GREEN}[OK] WSL (Windows Subsystem for Linux) detected and supported.${NC}\n"
+elif [[ "$OS_TYPE" == *"MINGW"* ]] || [[ "$OS_TYPE" == *"MSYS"* ]] || [[ "$OS_TYPE" == *"CYGWIN"* ]]; then
+    printf "${RED}[ERROR] Windows environment detected (PowerShell/CMD/Git Bash). Pascale Linux requires a native Linux environment or WSL.${NC}\n"
+    exit 1
+fi
+
+# Detection for unsupported architectures
+if [[ "$ARCH_TYPE" == *"armv7"* ]] || [[ "$ARCH_TYPE" == "armeabi-v7a" ]]; then
+    printf "${RED}[ERROR] Architecture armeabi-v7a (ARMv7) detected. 64-bit x86_64 is required.${NC}\n"
+    exit 1
+fi
+
+if [[ "$ARCH_TYPE" != *"64"* ]]; then
+    printf "${RED}[ERROR] 32-bit architecture detected (%s). 64-bit is required.${NC}\n" "$ARCH_TYPE"
+    exit 1
+fi
+
+printf "${GREEN}[OK] Supported 64-bit Linux environment detected.${NC}\n"
+
+# ─────────────────────────────────────────────────────────────
+# [2] Root check
 # ─────────────────────────────────────────────────────────────
 if [ "$(id -u)" -ne 0 ]; then
     printf "${RED}[ERROR] Root privileges required. Run: sudo bash %s${NC}\n" "$0"
@@ -29,9 +72,9 @@ fi
 printf "${GREEN}[OK] Root privileges confirmed.${NC}\n"
 
 # ─────────────────────────────────────────────────────────────
-# [1] System requirements check
+# [3] System requirements check
 # ─────────────────────────────────────────────────────────────
-printf "\n${BOLD}[1/6] Checking system requirements...${NC}\n"
+printf "\n${BOLD}[2/7] Checking system requirements...${NC}\n"
 
 command -v apt-get &>/dev/null || {
     printf "${RED}[ERROR] Requires a Debian-based system (apt).${NC}\n"; exit 1; }
@@ -52,9 +95,9 @@ RAM=$(grep MemTotal /proc/meminfo | awk '{print int($2/1024/1024)}')
     || printf "${YELLOW}[WARN] RAM less than 2GB — build may be slow.${NC}\n"
 
 # ─────────────────────────────────────────────────────────────
-# [2] Install build tools
+# [4] Install build tools
 # ─────────────────────────────────────────────────────────────
-printf "\n${BOLD}[2/6] Installing build tools...${NC}\n"
+printf "\n${BOLD}[3/7] Installing build tools...${NC}\n"
 
 apt-get update -qq
 apt-get install -y \
@@ -66,9 +109,9 @@ apt-get install -y \
 printf "${GREEN}[OK] Build tools installed successfully.${NC}\n"
 
 # ─────────────────────────────────────────────────────────────
-# [3] Download Pascale Machaalani wallpapers
+# [5] Download Pascale Machaalani wallpapers
 # ─────────────────────────────────────────────────────────────
-printf "\n${BOLD}[3/6] Downloading Pascale Machaalani wallpapers...${NC}\n"
+printf "\n${BOLD}[4/7] Downloading Pascale Machaalani wallpapers...${NC}\n"
 
 PROJECT_DIR="/opt/pascale-linux-build"
 mkdir -p "${PROJECT_DIR}"
@@ -175,9 +218,9 @@ DEFAULT_WALLPAPER="${FIRST_WALLPAPER}"
 printf "${CYAN}[INFO] Default wallpaper set to: %s${NC}\n" "$(basename "${DEFAULT_WALLPAPER}")"
 
 # ─────────────────────────────────────────────────────────────
-# [4] Configure live-build project
+# [6] Configure live-build project
 # ─────────────────────────────────────────────────────────────
-printf "\n${BOLD}[4/6] Configuring live-build project (Debian 13 Trixie)...${NC}\n"
+printf "\n${BOLD}[5/7] Configuring live-build project (Debian 13 Trixie)...${NC}\n"
 
 lb config \
     --mode                    "debian" \
@@ -385,9 +428,9 @@ PLREL
 printf "${GREEN}[OK] Distro identity files and hook ready.${NC}\n"
 
 # ─────────────────────────────────────────────────────────────
-# [5] Build ISO
+# [7] Build ISO
 # ─────────────────────────────────────────────────────────────
-printf "\n${BOLD}[5/6] Building Pascale Linux ISO...${NC}\n"
+printf "\n${BOLD}[6/7] Building Pascale Linux ISO...${NC}\n"
 printf "${YELLOW}[INFO] This step may take 15–60 minutes depending on your internet speed.${NC}\n\n"
 
 if lb build 2>&1 | tee /tmp/pascale-build.log; then
@@ -398,9 +441,10 @@ else
 fi
 
 # ─────────────────────────────────────────────────────────────
-# [6] Final output
+# [8] Final output
 # ─────────────────────────────────────────────────────────────
-printf "\n${BOLD}[6/6] Build results...${NC}\n"
+printf "\n${BOLD}[7/7] Build results...${NC}\n"
+
 
 ISO_FILE=$(find "${PROJECT_DIR}" -maxdepth 1 -name "*.iso" 2>/dev/null | head -1)
 
