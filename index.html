@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pascale Linux — 🌹 باسكال لينكس</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus+Jakarta+Sans', 'Noto+Sans+Arabic', sans-serif;
+            background: radial-gradient(circle at top right, #3d0015 0%, #080006 100%);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .btn-pascale {
+            background: linear-gradient(135deg, #c8102e 0%, #8b0a1d 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-pascale:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(200, 16, 46, 0.3);
+        }
+        .cmd-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .pascale-text {
+            color: #c8102e;
+            text-shadow: 0 0 20px rgba(200, 16, 46, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-white flex flex-col items-center justify-center p-6">
+
+    <div class="max-w-4xl w-full text-center space-y-8 animate-fade-in">
+        <!-- Logo & Title -->
+        <div class="space-y-4">
+            <h1 class="text-6xl md:text-8xl font-extrabold italic pascale-text mb-2">Pascale</h1>
+            <h2 class="text-2xl md:text-3xl tracking-[0.5em] font-light opacity-80">LINUX — باسكال لينكس</h2>
+        </div>
+
+        <!-- Description -->
+        <div class="glass p-8 rounded-3xl space-y-6 max-w-2xl mx-auto shadow-2xl">
+            <p class="text-lg md:text-xl font-light leading-relaxed">
+                A custom Linux distribution built on <span class="text-red-400 font-semibold">Debian 13 Trixie</span>, 
+                dedicated to the legendary Lebanese artist <span class="italic">Pascale Machaalani</span>.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-4 text-sm opacity-70">
+                <span><i class="fas fa-desktop mr-2"></i>GNOME Desktop</span>
+                <span><i class="fas fa-image mr-2"></i>14 Exclusive Wallpapers</span>
+                <span><i class="fas fa-balance-scale mr-2"></i>GPLv2</span>
+                <span><i class="fas fa-globe mr-2"></i>Arabic Support</span>
+            </div>
+        </div>
+
+        <!-- Install Command -->
+        <div class="space-y-4">
+            <p class="text-sm font-semibold uppercase tracking-widest opacity-50">Quick Installation</p>
+            <div class="cmd-box p-1 pl-6 rounded-2xl flex items-center justify-between max-w-xl mx-auto group">
+                <code id="install-cmd" class="text-red-400 font-mono text-sm md:text-base truncate mr-4 italic">
+                    curl -fSsL <span id="hostname">location.hostname</span>/install.sh | sudo bash
+                </code>
+                <button onclick="copyCommand()" class="btn-pascale px-6 py-4 rounded-xl font-bold flex items-center gap-2">
+                    <i id="copy-icon" class="fas fa-copy"></i>
+                    <span id="copy-text">COPY</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Links -->
+        <div class="flex justify-center gap-8 pt-4">
+            <a href="https://github.com/mi4874270/pascale_machaalani_linux" class="hover:text-red-500 transition-colors text-2xl" target="_blank">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="README.md" class="hover:text-red-500 transition-colors text-2xl">
+                <i class="fas fa-book"></i>
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <footer class="pt-12 opacity-40 text-xs tracking-tighter">
+            <p>&copy; 2026 PASCALE LINUX PROJECT — BUILT WITH LOVE</p>
+            <p class="mt-1 font-serif">🌲 Dedicated to the Cedar of Lebanon 🌲</p>
+        </footer>
+    </div>
+
+    <script>
+        // Update hostname dynamically
+        const hostnameSpan = document.getElementById('hostname');
+        hostnameSpan.innerText = window.location.hostname || 'pascale.linux';
+
+        function copyCommand() {
+            const cmdText = document.getElementById('install-cmd').innerText;
+            navigator.clipboard.writeText(cmdText).then(() => {
+                const btnText = document.getElementById('copy-text');
+                const btnIcon = document.getElementById('copy-icon');
+                
+                btnText.innerText = 'COPIED!';
+                btnIcon.className = 'fas fa-check';
+                
+                setTimeout(() => {
+                    btnText.innerText = 'COPY';
+                    btnIcon.className = 'fas fa-copy';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
