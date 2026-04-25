@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Plus+Jakarta+Sans', 'Noto+Sans+Arabic', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Arabic', sans-serif;
             background: radial-gradient(circle at top right, #3d0015 0%, #080006 100%);
         }
         .glass {
@@ -67,7 +67,7 @@
             <p class="text-sm font-semibold uppercase tracking-widest opacity-50">Quick Installation</p>
             <div class="cmd-box p-1 pl-6 rounded-2xl flex items-center justify-between max-w-xl mx-auto group">
                 <code id="install-cmd" class="text-red-400 font-mono text-sm md:text-base truncate mr-4 italic">
-                    curl -fSsL <span id="pathname">location.pathname</span>/install.sh | sudo bash
+                    curl -fSsL <span id="hostname">location.href</span>/install.sh | sudo bash
                 </code>
                 <button onclick="copyCommand()" class="btn-pascale px-6 py-4 rounded-xl font-bold flex items-center gap-2">
                     <i id="copy-icon" class="fas fa-copy"></i>
@@ -94,9 +94,9 @@
     </div>
 
     <script>
-        // Update pathname dynamically
-        const pathnameSpan = document.getElementById('pathname');
-        pathnameSpan.innerText = window.location.pathname || 'pascale.linux';
+        // Update hostname dynamically
+        const hostnameSpan = document.getElementById('hostname');
+        hostnameSpan.innerText = window.location.href || 'pascale.linux';
 
         function copyCommand() {
             const cmdText = document.getElementById('install-cmd').innerText;
