@@ -51,16 +51,23 @@ fi
 
 # Detection for unsupported architectures
 if [[ "$ARCH_TYPE" == *"armv7"* ]] || [[ "$ARCH_TYPE" == "armeabi-v7a" ]]; then
-    printf "${RED}[ERROR] Architecture armeabi-v7a (ARMv7) detected. 64-bit x86_64 is required.${NC}\n"
+    printf "${RED}[ERROR] Architecture armeabi-v7a (ARMv7) detected. 64-bit (x86_64 or arm64) is required.${NC}\n"
     exit 1
 fi
 
-if [[ "$ARCH_TYPE" != *"64"* ]]; then
-    printf "${RED}[ERROR] 32-bit architecture detected (%s). 64-bit is required.${NC}\n" "$ARCH_TYPE"
+# Set architecture-specific variables
+if [[ "$ARCH_TYPE" == "x86_64" ]]; then
+    LB_FLAVOUR="amd64"
+    KERNEL_PKG="linux-image-amd64"
+elif [[ "$ARCH_TYPE" == "aarch64" ]] || [[ "$ARCH_TYPE" == "arm64" ]]; then
+    LB_FLAVOUR="arm64"
+    KERNEL_PKG="linux-image-arm64"
+else
+    printf "${RED}[ERROR] Unsupported architecture: %s. 64-bit (x86_64 or arm64) is required.${NC}\n" "$ARCH_TYPE"
     exit 1
 fi
 
-printf "${GREEN}[OK] Supported 64-bit Linux environment detected.${NC}\n"
+printf "${GREEN}[OK] Supported 64-bit architecture detected: %s.${NC}\n" "$ARCH_TYPE"
 
 # ─────────────────────────────────────────────────────────────
 # [2] Root check
@@ -251,7 +258,7 @@ lb config \
     --bootloader              "grub2" \
     --win32-loader            false \
     --linux-packages          "linux-image" \
-    --linux-flavours          "amd64"
+    --linux-flavours          "${LB_FLAVOUR}"
 
 printf "${GREEN}[OK] live-build configured on Debian 13 Trixie.${NC}\n"
 
@@ -265,7 +272,7 @@ cat > config/package-lists/pascale-desktop.list.chroot << 'PKGLIST'
 
 # GNOME Desktop Environment
 task-gnome-desktop
-linux-image-amd64
+${KERNEL_PKG}
 gnome-shell
 gnome-session
 gnome-terminal
