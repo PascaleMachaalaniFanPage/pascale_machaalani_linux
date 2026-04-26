@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://pascale-machaalani-linux-mi4874270.vercel.app
