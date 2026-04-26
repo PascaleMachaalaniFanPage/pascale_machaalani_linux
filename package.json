@@ -1,0 +1,24 @@
+{
+  "name": "pascale-machaalani-linux",
+  "version": "1.0.0",
+  "description": "Pascale Linux is a custom Linux distribution built on Debian 13 Trixie, dedicated to the legendary Lebanese artist Pascale Machaalani. It features a refined GNOME desktop environment with a curated collection of 14 high-quality wallpapers spanning her career, custom branding, and a focus on simplicity and elegance.",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://x-access-token:ghs_UFRPXR0Ig1xXIDrqMVA3Jl0CUVxW423DFm6V@github.com/mi4874270/pascale_machaalani_linux.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/mi4874270/pascale_machaalani_linux/issues"
+  },
+  "homepage": "https://github.com/mi4874270/pascale_machaalani_linux#readme",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.0.0"
+  }
+}
