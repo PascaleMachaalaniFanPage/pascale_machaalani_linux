@@ -232,16 +232,16 @@ printf "\n${BOLD}[5/7] Configuring live-build project (Debian 13 Trixie)...${NC}
 lb config \
     --mode                    "debian" \
     --distribution            "trixie" \
-    --parent-mirror-bootstrap  "http://deb.debian.org/debian/" \
-    --parent-mirror-chroot     "http://deb.debian.org/debian/" \
-    --parent-mirror-binary     "http://deb.debian.org/debian/" \
-    --mirror-bootstrap        "http://deb.debian.org/debian/" \
-    --mirror-chroot           "http://deb.debian.org/debian/" \
-    --mirror-binary           "http://deb.debian.org/debian/" \
-    --mirror-debian-installer "http://deb.debian.org/debian/" \
+    --parent-mirror-bootstrap  "https://deb.debian.org/debian/" \
+    --parent-mirror-chroot     "https://deb.debian.org/debian/" \
+    --parent-mirror-binary     "https://deb.debian.org/debian/" \
+    --mirror-bootstrap        "https://deb.debian.org/debian/" \
+    --mirror-chroot           "https://deb.debian.org/debian/" \
+    --mirror-binary           "https://deb.debian.org/debian/" \
+    --mirror-debian-installer "https://deb.debian.org/debian/" \
     --security                false \
-    --volatile                false \
     --backports               false \
+    --architectures           "${LB_FLAVOUR}" \
     --archive-areas           "main contrib non-free non-free-firmware" \
     --debian-installer        false \
     --initramfs               "live-boot" \
@@ -249,13 +249,13 @@ lb config \
     --cache                   true \
     --cache-packages          true \
     --cache-stages            "bootstrap chroot" \
-    --cache-indices           true \
+    --cache-indices           false \
     --bootappend-live         "boot=live components locales=en_US.UTF-8 keyboard-layouts=us,ara username=pascale user-fullname=Pascale" \
     --iso-volume              "Pascale Linux 1.0" \
     --iso-publisher           "Pascale Linux Project" \
     --iso-application         "Pascale Linux 1.0 — Built on Debian 13 Trixie" \
     --binary-images           "iso" \
-    --bootloader              "grub2" \
+    --bootloader              "syslinux" \
     --win32-loader            false \
     --linux-packages          "linux-image" \
     --linux-flavours          "${LB_FLAVOUR}"
@@ -264,7 +264,7 @@ printf "${GREEN}[OK] live-build configured on Debian 13 Trixie.${NC}\n"
 
 # ──── Package list ────────────────────────────────────────────
 mkdir -p config/package-lists
-cat > config/package-lists/pascale-desktop.list.chroot << 'PKGLIST'
+cat > config/package-lists/pascale-desktop.list.chroot << PKGLIST
 # ============================================================
 # Pascale Linux — Package List
 # Desktop: GNOME
