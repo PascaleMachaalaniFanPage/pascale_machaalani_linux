@@ -1,6 +1,5 @@
 package com.pascalemachalani.linux
 
-import android.app.Activity
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
@@ -8,7 +7,6 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -44,11 +42,6 @@ import com.pascalemachalani.linux.ui.theme.Wine
 
 class MainActivity : ComponentActivity() {
 
-    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-    private val screenCaptureCallback = Activity.ScreenCaptureCallback {
-        Toast.makeText(this, getString(R.string.screenshot_detected), Toast.LENGTH_LONG).show()
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         
@@ -63,20 +56,6 @@ class MainActivity : ComponentActivity() {
             MyApplicationTheme {
                 MainScreen()
             }
-        }
-    }
-
-    override fun onStart() {
-        super.onStart()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            registerScreenCaptureCallback(mainExecutor, screenCaptureCallback)
-        }
-    }
-
-    override fun onStop() {
-        super.onStop()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            unregisterScreenCaptureCallback(screenCaptureCallback)
         }
     }
 }
