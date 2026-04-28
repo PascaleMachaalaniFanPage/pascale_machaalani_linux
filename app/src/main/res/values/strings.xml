@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Pascale Linux</string>
+    <string name="tab_about">About</string>
+    <string name="tab_faq">FAQ</string>
+    <string name="tab_more">More</string>
+    <string name="about_title">Welcome to Pascale Linux</string>
+    <string name="about_content">Pascale Linux is a custom Linux distribution built on Debian 13 Trixie, dedicated to the Lebanese artist Pascale Machaalani. It features an elegant GNOME environment, full Arabic support, and 14 exclusive wallpapers from 2019 to 2026.</string>
+    <string name="faq_q1">What is Pascale Linux?</string>
+    <string name="faq_a1">An artistic technical project combining the power of open-source Linux with the beauty of Pascale Machaalani\'s career.</string>
+    <string name="faq_q2">Is it free?</string>
+    <string name="faq_a2">Yes, always. Licensed under GPLv2. No Snap, no closed servers, no restrictions.</string>
+    <string name="faq_q3">Does it work on Windows?</string>
+    <string name="faq_a3">Yes, easily—via WSL2 or virtual machines like VirtualBox and VMware.</string>
+    <string name="more_title">Technical Specifications</string>
+    <string name="more_content">Built on Debian 13 Trixie. Linux Kernel 6.12 LTS (Wi-Fi 7, USB4 support). GNOME 48 Desktop. APT 3.0 Package Manager. Y2K38 bug fixed. Merged-usr mandatory. No Snap by default.</string>
+    <string name="screenshot_detected">Screenshots are blocked and detected for security!</string>
+</resources>

@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">باسكال لينكس</string>
+    <string name="tab_about">حول</string>
+    <string name="tab_faq">أسئلة</string>
+    <string name="tab_more">المزيد</string>
+    <string name="about_title">أهلاً بكم في باسكال لينكس</string>
+    <string name="about_content">أول توزيعة لينكس فنية عربية، مبنية على ديبايان 13 تريكسي، مهداة للنجمة اللبنانية باسكال مشعلاني. تتميز ببيئة GNOME أنيقة، دعم كامل للعربية، و14 خلفية حصرية من 2019 إلى 2026.</string>
+    <string name="faq_q1">ما قصة باسكال لينكس؟</string>
+    <string name="faq_a1">مشروع فنّي تقنيّ يجمع بين عالمَين — قوة لينكس المفتوح وجمال مسيرة الفنانة باسكال مشعلاني. الهدف توفير بيئة عمل عربية متميزة.</string>
+    <string name="faq_q2">هل هو مجاني إلى الأبد؟</string>
+    <string name="faq_a2">نعم، تماماً. مُرخَّص تحت GPLv2 ومفتوح المصدر إلى الأبد. لا خطط مدفوعة، لا تتبّع، لا قيود.</string>
+    <string name="faq_q3">هل يعمل داخل ويندوز؟</string>
+    <string name="faq_a3">بكل سهولة — سواء عبر WSL2 أو برامج الآلات الافتراضية مثل VirtualBox وVMware.</string>
+    <string name="more_title">المواصفات التقنية</string>
+    <string name="more_content">مبني على ديبايان 13 تريكسي. كيرنل 6.12 (دعم Wi-Fi 7 و USB4). واجهة GNOME 48. مدير حزم APT 3.0. معالجة مشكلة عام 2038. لا سناب (Snap) افتراضياً.</string>
+    <string name="screenshot_detected">تم اكتشاف محاولة تصوير الشاشة، العمليات محظورة لدواعي أمنية!</string>
+</resources>
