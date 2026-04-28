@@ -153,7 +153,7 @@ lb config \
     --iso-publisher           "Pascale Linux Project" \
     --iso-application         "Pascale Linux 1.0 — Built on Debian 13 Trixie" \
     --binary-images           "iso" \
-    --bootloader              "syslinux" \
+    --bootloader              "grub-pc" \
     --win32-loader            false \
     --linux-packages          "linux-image" \
     --linux-flavours          "${LB_FLAVOUR}"
