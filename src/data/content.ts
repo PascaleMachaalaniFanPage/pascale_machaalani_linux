@@ -1,8 +1,8 @@
-const IMG = 'https://pascale-machaalani-fans-mi4874270.vercel.app'
+const IMG = 'https://www.pascalemachaalanifans.com/images'
 
 export const images = {
-  hero: `${IMG}/pascale_machaalani_2025_2.jpg`,
-  preview: `${IMG}/pascale_machaalani_2025_3.jpg`,
+  hero: `${IMG}/pascale_machaalani_new_look_4.webp`,
+  preview: `${IMG}/pascale_machaalani_new_look_3.webp`,
 }
 
 export const links = {
