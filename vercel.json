@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/install.sh",
+      "destination": "https://www.pascalemachaalanifans.com/install.sh",
+      "statusCode": 301
+    },
+    {
+      "source": "/(.*)",
+      "destination": "https://www.pascalemachaalanifans.com/projects/pascale-linux",
+      "statusCode": 301
+    }
+  ]
+}
