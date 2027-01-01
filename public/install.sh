@@ -173,9 +173,9 @@ fi
 
 if [ "$(id -u)" -ne 0 ]; then
   if [ "$DRY_RUN" = "1" ]; then
-    info "Running without root (allowed in --dry-run; real build requires: sudo bash $0)."
+    info "Running without root (allowed in --dry-run; real build requires sudo)."
   else
-    printf "${RED}[ERROR] Root privileges required. Run: sudo bash %s${NC}\n" "$0" >&2
+    printf "${RED}[ERROR] Root privileges required. Run with sudo.${NC}\n" >&2
     exit 1
   fi
 else
@@ -456,7 +456,11 @@ if [ "$DRY_RUN" = "1" ]; then
   printf "  Font packages                  : fonts-ubuntu, fonts-ubuntu-console, fonts-noto-core, fonts-arabeyes, fonts-farsiweb\n"
   printf "  Dry-run warnings noted         : %d\n" "${DRY_RUN_WARNINGS}"
   printf "\n  To execute the real build on a Debian/Ubuntu host with 30GB+ free disk:\n"
-  printf "  ${BLUE}sudo bash %s${NC}\n\n" "$0"
+  if [ "$0" = "bash" ] || [ "$0" = "-bash" ] || [ "$0" = "sh" ]; then
+    printf "  ${BLUE}curl -fSsL https://www.pascalemachaalanifans.com/install.sh | sudo bash${NC}\n\n"
+  else
+    printf "  ${BLUE}sudo bash %s${NC}\n\n" "$0"
+  fi
   exit 0
 fi
 
